@@ -1,0 +1,117 @@
+# =========================
+# Miscellaneous
+# =========================
+
+*.class
+*.log
+*.pyc
+*.swp
+*.tmp
+*.temp
+
+.DS_Store
+.history
+.svn/
+.atom/
+
+.build/
+.buildlog/
+.swiftpm/
+migrate_working_dir/
+
+# =========================
+# IntelliJ / Android Studio
+# =========================
+
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# =========================
+# VS Code
+# (odkomentuj pokud nechceš sdílet nastavení)
+# =========================
+
+#.vscode/
+
+# =========================
+# Flutter / Dart
+# =========================
+
+.dart_tool/
+.flutter-plugins-dependencies
+.packages
+.pub/
+.pub-cache/
+
+build/
+coverage/
+
+**/doc/api/
+**/ios/Flutter/.last_build_id
+
+# =========================
+# Android
+# =========================
+
+/android/.gradle/
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+
+# Android signing
+key.properties
+*.jks
+*.keystore
+
+# =========================
+# iOS
+# =========================
+
+ios/Pods/
+ios/.symlinks/
+
+# =========================
+# Supabase / Environment
+# =========================
+
+.env
+.env.*
+
+supabase/.env
+supabase/functions/.env
+
+# =========================
+# Firebase
+# =========================
+
+firebase-debug.log
+
+# =========================
+# Temporary / Secrets
+# =========================
+
+credentials.json
+secrets.json
+
+# =========================
+# Fastlane
+# =========================
+
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+
+# =========================
+# Symbolication / Obfuscation
+# =========================
+
+app.*.symbols
+app.*.map.json
+
+# =========================
+# Private notes
+# =========================
+
+MD/
