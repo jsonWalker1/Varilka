@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../models/recipe.dart';
 
@@ -9,12 +11,16 @@ class RecipeService {
         'ingredients': ingredients,
       },
     );
-  print(response.data);
 
-print(response.data.runtimeType);
-  print(response.data);
-  final recipe = Recipe.fromJson(response.data);
-  print(recipe.name);
-  return recipe;
+    print(response.data);
+
+  print(response.data.runtimeType);
+
+  print(jsonEncode(response.data));
+
+    final recipe = Recipe.fromJson(response.data);
+
+    return recipe;
+    print(recipe.steps.length);
   }
 }
