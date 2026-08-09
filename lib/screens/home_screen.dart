@@ -31,6 +31,16 @@
 
       return AppColors.danger;
     }
+
+    Color getDifficultColor (String difficulty) {
+      if (difficulty == "nizká") {
+        return AppColors.success;
+      }
+      if (difficulty == "střední") {
+        return AppColors.warning;
+      }
+        return AppColors.warning;
+    }
     
     @override
     Widget build(BuildContext context) {
@@ -114,48 +124,83 @@
                     AppCard(
                       child: Column(
                         children: [
-                          Text(recipe!.name),
-                          
-                          AppCard(
-                            color: getTimeColor(recipe!.time),
-                            child: Text("${recipe!.time} min"),
+                          Text(
+                            recipe!.name,
+                            style:const  TextStyle(
+                              fontSize: 20,
+                            ),
                           ),
 
-                          Text(recipe!.difficulty),
+                          const SizedBox(height: 12),
+
+                          Row(
+                            children: [
+                              Expanded(
+                                child: AppCard(
+                                  color: getTimeColor(recipe!.time),
+                                  child: Text("${recipe!.time} min"),
+                                ),
+                              ),
+
+                              const SizedBox(width: 12),
+
+                              Expanded(
+                                child: AppCard(
+                                  color: getDifficultColor(recipe!.difficulty),
+                                  child: Text(recipe!.difficulty),
+                                ),
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),
                     const SizedBox(height: 20),
 
-                    const Text(
-                      "Ingredience",
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
+                    AppCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          const Text(
+                            "Ingredience",
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          ...recipe!.ingredients.map(
+                            (ingredient) => Text(
+                              "• ${ingredient.amount} ${ingredient.unit} ${ingredient.name}",
+                            ),
+                          ),
+                        ],
                       ),
                     ),
+                  AppCard(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          "Postup",
+                          style: TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
 
-                    ...recipe!.ingredients.map(
-                      (ingredient) => Text(
-                        "• ${ingredient.amount} ${ingredient.unit} ${ingredient.name}",
-                      ),
+                        const SizedBox(height: 12),
+
+                        ...recipe!.steps.map(
+                          (step) => Text(
+                            "${step.order}. ${step.instruction}",
+                          ),
+                        ),
+                      ],
                     ),
-
-                    const SizedBox(height: 20),
-
-                    const Text(
-                      "Postup",
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-
-                    ...recipe!.steps.map(
-                      (step) => Text(
-                        "${step.order}. ${step.instruction}",
-                      ),
-                    ),
+                  ),
                     const SizedBox(height:500)
                   ] 
                 ],
@@ -165,4 +210,5 @@
       );
     }
   }
+
                     

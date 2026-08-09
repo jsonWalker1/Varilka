@@ -4,11 +4,15 @@ class AppCard extends StatelessWidget {
   final Widget child;
   final Color color;
   static const background = Color(0xFFDFF5E1);
+  final double? width;
+  final double? height;
 
   const AppCard({
     super.key,
     required this.child,
     this.color = Colors.white,
+    this.width,
+    this.height,
   });
 
   @override
