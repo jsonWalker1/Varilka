@@ -33,13 +33,20 @@
     }
 
     Color getDifficultColor (String difficulty) {
-      if (difficulty == "nizká") {
-        return AppColors.success;
+      // The backend may answer in Czech or in English.
+      switch (difficulty.trim().toLowerCase()) {
+        case 'easy':
+        case 'low':
+        case 'nízká':
+        case 'nizká':
+          return AppColors.success;
+        case 'hard':
+        case 'high':
+        case 'vysoká':
+          return AppColors.danger;
+        default:
+          return AppColors.warning;
       }
-      if (difficulty == "střední") {
-        return AppColors.warning;
-      }
-        return AppColors.warning;
     }
     
     @override
@@ -58,7 +65,7 @@
                   ),
                 ),
                 const Text(
-                  'Nevíš co dnes vařit?',
+                  'Not sure what to cook today?',
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
@@ -68,7 +75,7 @@
                 const SizedBox(height: 10),
 
                 const Text(
-                  'Nech to na Vařilce. Zadej suroviny co máš doma a něco spolu vymyslíme.',
+                  'Leave it to Varilka. Enter what you have at home and we will come up with something.',
                   style: TextStyle(fontSize: 18),
                   textAlign: TextAlign.center,
                 ),
@@ -79,7 +86,7 @@
                   controller: ingredientsController,
                   maxLines: 5,
                   decoration: const InputDecoration(
-                    hintText: "např. kuře, cibule, okurka, vajíčko",
+                    hintText: "e.g. chicken, onion, cucumber, egg",
                     border: OutlineInputBorder(),
                   ),
                 ),
@@ -94,7 +101,7 @@
                           if (ingredientsController.text.trim().isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               const SnackBar(
-                                content: Text('Zadej alespoň jednu ingredienci'),
+                                content: Text('Enter at least one ingredient'),
                               ),
                             );
                             return;
@@ -114,8 +121,8 @@
                         },
                   child: Text(
                     isLoading
-                        ? 'Generuji recept...'
-                        : 'Poradit mi něco',
+                        ? 'Creating a recipe...'
+                        : 'Suggest something',
                   ),
                 ),
                 if (recipe != null) ...[
@@ -162,7 +169,7 @@
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           const Text(
-                            "Ingredience",
+                            "Ingredients",
                             style: TextStyle(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
@@ -184,7 +191,7 @@
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const Text(
-                          "Postup",
+                          "Steps",
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,

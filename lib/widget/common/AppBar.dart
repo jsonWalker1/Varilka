@@ -13,7 +13,7 @@ class VarilkaAppBar extends StatelessWidget implements PreferredSizeWidget {
 
       centerTitle: true,
 
-      title: const Text('Vařilka'),
+      title: const Text('Varilka'),
 
       actions: [
         IconButton(icon: const Icon(Icons.account_circle), onPressed: () {}),

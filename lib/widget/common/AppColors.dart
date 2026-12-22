@@ -6,9 +6,9 @@ class AppColors {
   static const card = Colors.white;
   static const textPrimary = Color(0xFF2E3A2E);
     // Status
-  static const success = Color(0xFF4CAF50); // zelená
-  static const warning = Color(0xFFFF9800); // oranžová
-  static const danger = Color(0xFFF44336); // červená
+  static const success = Color(0xFF4CAF50); // green
+  static const warning = Color(0xFFFF9800); // orange
+  static const danger = Color(0xFFF44336); // red
 }
 
 

@@ -51,8 +51,6 @@ factory Ingredient.fromJson(Map<String, dynamic>json) {
     );
     }
 }
-// Musím ještě dopsat classu step, vytvořit konstrukotr a namapovat json. 
-// order, instruction, duration, temp, tip 
 
 class Step {
   final int order;

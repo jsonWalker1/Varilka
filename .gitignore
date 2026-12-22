@@ -30,7 +30,7 @@ migrate_working_dir/
 
 # =========================
 # VS Code
-# (odkomentuj pokud nechceš sdílet nastavení)
+# (uncomment to keep your settings out of the repository)
 # =========================
 
 #.vscode/

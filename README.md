@@ -6,7 +6,7 @@ A Flutter app that suggests a recipe from the ingredients you have at home.
 
 ## What it is
 
-You type in your ingredients. The app sends them to a backend function and shows a recipe with time, difficulty, amounts and steps. The app is in Czech.
+You type in your ingredients. The app sends them to a backend function and shows a recipe with time, difficulty, amounts and steps. The interface is in English. The language of the recipe depends on the backend prompt.
 
 ## Why I built it
 
